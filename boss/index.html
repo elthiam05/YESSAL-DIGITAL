@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yeesal Boss</title>
+<meta name="theme-color" content="#110C2B">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yeesal Boss">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#110C2B; --bg2:#0C0820; --card:#1B1442; --card2:#241B55; --line:#30266A;
+  --ink:#F4F1FF; --mut:#ABA3CF; --mut2:#7F77A8;
+  --violet:#5B3DF5; --mauve:#A24BF0; --coral:#FF6B4A; --lav:#C4B5FF;
+  --grad:linear-gradient(115deg,#5B3DF5 0%,#A24BF0 50%,#FF6B4A 100%);
+  --ok:#2BC47D; --ok-soft:rgba(43,196,125,.15); --bad:#FF6B6B; --bad-soft:rgba(255,107,107,.14);
+  --gold:#F2B84B; --gold-soft:rgba(242,184,75,.15); --blue:#6E9BFF; --blue-soft:rgba(110,155,255,.15);
+  --vi-soft:rgba(162,75,240,.18); --co-soft:rgba(255,107,74,.16);
+  --r:20px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+h1,h2,h3,.num{font-family:"Space Grotesk",sans-serif;letter-spacing:-.025em}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+
+/* connexion */
+.login{min-height:100dvh;display:grid;place-items:center;padding:calc(24px + var(--safe-t)) 22px 24px;
+  background:radial-gradient(110% 70% at 90% -10%,rgba(91,61,245,.45),transparent 60%),radial-gradient(90% 60% at -10% 110%,rgba(255,107,74,.25),transparent 60%),var(--bg)}
+.login .box{width:100%;max-width:380px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.brand img{width:52px;height:52px;border-radius:15px}
+.brand b{display:block;font:700 1.5rem/1 "Space Grotesk",sans-serif}
+.brand small{color:var(--mut);font-size:.9rem}
+.login h1{font-size:2rem;line-height:1.05;margin:0 0 8px}
+.login p.lead{color:var(--mut);margin:0 0 22px}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:.82rem;color:var(--mut);margin:0 0 6px 4px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);padding:12px 14px;font-size:16px;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mauve)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--card2);border:1.5px solid var(--line);text-decoration:none;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.grad{background:var(--grad);border:0;color:#fff;box-shadow:0 12px 26px -12px rgba(162,75,240,.9)}
+.btn.wa{background:#25D366;border-color:#25D366;color:#fff}
+.btn.ghost{background:transparent}
+.btn.bad{background:transparent;border-color:rgba(255,107,107,.5);color:#FF9F9F}
+.btn.block{width:100%}
+.btn.sm{height:38px;padding:0 13px;border-radius:12px;font-size:.88rem}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.stay{display:flex;align-items:flex-start;gap:12px;margin:4px 2px 12px;cursor:pointer;user-select:none}
+.stay input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--mauve)}
+.stay b{display:block;font-weight:700;font-size:.95rem}
+.stay small{display:block;color:var(--mut);font-size:.8rem}
+.err{background:var(--bad-soft);color:#FFB8B8;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:.92rem}
+.note{color:var(--mut);font-size:.85rem;margin-top:16px;text-align:center}
+
+/* appli */
+.top{position:sticky;top:0;z-index:20;background:rgba(17,12,43,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:calc(12px + var(--safe-t)) 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(48,38,106,.7)}
+.top img{width:36px;height:36px;border-radius:11px;flex:none}
+.top h1{font-size:1.2rem;margin:0;line-height:1.1}
+.top small{display:block;color:var(--mut);font-size:.78rem}
+.top .sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{padding:16px 16px calc(96px + var(--safe-b));max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card h2{font-size:1.08rem;margin:0 0 4px}
+.card .sub{color:var(--mut);font-size:.86rem;margin:0 0 12px}
+.hello{margin:4px 2px 14px}
+.hello h2{font-size:1.55rem;margin:0}
+.hello p{margin:2px 0 0;color:var(--mut)}
+.alert{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--grad);color:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:0 16px 30px -16px rgba(162,75,240,.9)}
+.alert .ic{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.alert b{display:block;font-size:1.02rem}
+.alert span{font-size:.86rem;opacity:.92}
+.alert .go{margin-left:auto;font-size:1.4rem;font-weight:700}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#2A1F66,#1B1442 62%);border:1px solid #3A2E80}
+.hero::after{content:"";position:absolute;width:280px;height:280px;right:-100px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,74,.42),transparent 65%)}
+.hero .lbl{color:var(--mut);font-weight:600;font-size:.86rem;position:relative}
+.hero .big{font:700 2.5rem/1.05 "Space Grotesk",sans-serif;margin:4px 0 8px;position:relative;letter-spacing:-.035em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.chip{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 11px;font-size:.78rem;color:var(--mut);font-weight:600}
+.chip b{display:block;color:var(--ink);font:700 1rem/1.2 "Space Grotesk",sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left}
+.kpi .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:1rem;margin-bottom:8px}
+.kpi b{display:block;font:700 1.6rem/1 "Space Grotesk",sans-serif}
+.kpi span{display:block;color:var(--mut);font-size:.8rem;font-weight:600;margin-top:4px;line-height:1.2}
+.c-vi{background:var(--vi-soft);color:#D6B8FF}.c-co{background:var(--co-soft);color:#FFAD99}.c-ok{background:var(--ok-soft);color:#86E8B6}
+.c-gold{background:var(--gold-soft);color:var(--gold)}.c-blue{background:var(--blue-soft);color:#A9C3FF}.c-bad{background:var(--bad-soft);color:#FFA9A9}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:10px}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bars .col i{width:100%;background:var(--grad);border-radius:8px 8px 3px 3px;min-height:3px}
+.bars .col i.z{background:#2C2366}
+.bars .col em{font-style:normal;font-size:.72rem;color:var(--mut);font-weight:600}
+.bars .col small{font-size:.68rem;color:var(--lav);font-weight:700;white-space:nowrap}
+
+/* demandes */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -16px 4px;padding-left:16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);color:var(--mut);font-weight:600;font-size:.88rem;background:var(--card)}
+.filters button.on{background:#fff;color:var(--bg);border-color:#fff}
+.filters em{font-style:normal;opacity:.7;margin-left:4px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;height:46px;margin-bottom:12px}
+.search svg{width:18px;height:18px;color:var(--mut);flex:none}
+.search input{flex:1;background:none;border:0;outline:none;font-size:16px;min-width:0}
+.dem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.dem.new{border-color:rgba(255,107,74,.55);box-shadow:0 0 0 1px rgba(255,107,74,.2) inset}
+.dem .row1{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1rem "Space Grotesk",sans-serif;flex:none}
+.dem .who{min-width:0;flex:1}
+.dem .who b{display:block;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dem .who small{display:block;color:var(--mut);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{flex:none;font-size:.74rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.money{margin:12px 0 2px}
+.money .l{display:flex;justify-content:space-between;font-size:.84rem;color:var(--mut)}
+.money .l b{color:var(--ink)}
+.prog{height:7px;border-radius:9px;background:#2C2366;margin-top:7px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--grad);border-radius:9px}
+.dem .acts{display:flex;gap:8px;margin-top:12px}
+.dem .acts .btn{flex:1;height:42px;font-size:.9rem;padding:0 10px}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+
+/* fiche */
+.scrim{position:fixed;inset:0;background:rgba(5,3,15,.62);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:24px 24px 0 0;border-top:1px solid var(--line);
+  max-height:92dvh;overflow:auto;padding:10px 18px calc(22px + var(--safe-b));transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s;max-width:760px;margin:0 auto}
+.sheet.show{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:1.3rem;margin:0 0 4px}
+.sheet .close{position:sticky;top:0;float:right;margin:-4px -4px 0 8px;width:38px;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:1.4rem;line-height:1;color:var(--mut);z-index:2}
+.sheet p{color:var(--mut);margin:0 0 14px}
+.sheet .acts{display:flex;gap:10px;margin-top:6px}
+.sheet .acts .btn{flex:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.92rem;margin:4px 0 16px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;word-break:break-word}
+.blk{background:var(--bg2);border-radius:14px;padding:12px 14px;margin-bottom:14px;white-space:pre-wrap;font-size:.94rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg button{height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.86rem;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--bg);border-color:#fff}
+.sec{font:700 .78rem "Instrument Sans",sans-serif;color:var(--mut2);text-transform:none;letter-spacing:.02em;margin:18px 0 8px}
+.tpl{display:grid;gap:8px;margin-bottom:6px}
+.tpl a{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-decoration:none;font-weight:600;font-size:.92rem}
+.tpl a svg{width:20px;height:20px;color:#25D366;flex:none}
+.tpl a small{display:block;color:var(--mut);font-weight:500;font-size:.8rem}
+.pays{display:grid;gap:8px;margin-bottom:12px}
+.pay{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:14px;padding:10px 12px}
+.pay .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:.95rem;flex:none}
+.pay div{flex:1;min-width:0}
+.pay b{display:block}
+.pay small{color:var(--mut);font-size:.8rem}
+.pay .x{width:34px;height:34px;border-radius:10px;color:var(--mut);display:grid;place-items:center;flex:none}
+.pay .amt{font:700 1rem "Space Grotesk",sans-serif;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* revenus */
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month h2{margin:0;font-size:1.25rem;text-transform:capitalize}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.split div{background:rgba(255,255,255,.06);border-radius:12px;padding:9px 10px;font-size:.76rem;color:var(--mut);font-weight:600}
+.split b{display:block;color:var(--ink);font:700 .98rem "Space Grotesk",sans-serif}
+.line{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line div{flex:1;min-width:0}
+.line b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line small{color:var(--mut);font-size:.8rem}
+.line .amt{font:700 1rem "Space Grotesk",sans-serif;white-space:nowrap}
+
+/* réglages */
+.set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set div{flex:1}
+.set b{display:block}
+.set small{color:var(--mut);font-size:.82rem}
+.pill{font-size:.75rem;font-weight:700;border-radius:999px;padding:4px 10px}
+
+/* barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:rgba(12,8,32,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:8px 6px calc(8px + var(--safe-b))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut2);font-size:.72rem;font-weight:600;position:relative;padding:4px 0}
+.tabs button svg{width:23px;height:23px}
+.tabs button.on{color:#fff}
+.tabs button.on svg{color:var(--coral)}
+.tabs .bd{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 5px;font-style:normal}
+.toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translate(-50%,20px);background:#fff;color:var(--bg);font-weight:700;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.93.0/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   YEESAL BOSS : le tableau de bord du patron de Yeesal Digital
+   Connexion avec le compte administrateur (le même que Comptoir).
+   Seule la clé publique (publishable) est utilisée : jamais de clé secrète ici.
+   ===================================================================== */
+const CFG = { supabaseUrl: 'https://jkwveimfpzwcktxskmnx.supabase.co', supabaseKey: 'sb_publishable_XSvMvoJBt5VevhQQNuT5DA_-VjcfpFc' };
+const FN_URL = CFG.supabaseUrl + '/functions/v1/boss-push';
+const VERSION = '1.0';
+const WAVE = '+221 70 744 19 20', OM = '78 659 22 14';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = n => Math.round(Number(n) || 0).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, '\u00a0');
+const F = n => N(n) + '\u00a0F';
+const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const MOIS_L = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const dateFr = d => { const x = new Date(d); return `${x.getDate()} ${MOIS[x.getMonth()]}${x.getFullYear() !== new Date().getFullYear() ? ' ' + x.getFullYear() : ''}`; };
+function ago(d){
+  const s = (Date.now() - new Date(d)) / 1000;
+  if(s < 60) return 'à l’instant';
+  if(s < 3600) return `il y a ${Math.floor(s/60)} min`;
+  if(s < 86400) return `il y a ${Math.floor(s/3600)} h`;
+  if(s < 172800) return 'hier';
+  if(s < 7*86400) return `il y a ${Math.floor(s/86400)} j`;
+  return `le ${dateFr(d)}`;
+}
+const initials = n => (String(n||'?').trim().split(/\s+/).slice(0,2).map(w => w[0] || '').join('') || '?').toUpperCase();
+const AVC = ['c-vi','c-co','c-ok','c-gold','c-blue'];
+const avClass = id => AVC[Number(id || 0) % AVC.length];
+const waNum = p => { let d = String(p||'').replace(/\D/g,''); if(d.length === 9) d = '221' + d; return d; };
+const telFmt = p => { const d = waNum(p); return d.startsWith('221') && d.length === 12 ? `+221 ${d.slice(3,5)} ${d.slice(5,8)} ${d.slice(8,10)} ${d.slice(10)}` : '+' + d; };
+const waLink = (p, txt) => `https://wa.me/${waNum(p)}${txt ? '?text=' + encodeURIComponent(txt) : ''}`;
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v == null ? d : v; }catch(e){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+const monthKey = d => { const x = new Date(d); return x.getFullYear() * 12 + x.getMonth(); };
+const dayDate = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+
+const STATUTS = [
+  ['nouvelle','Nouvelle','c-co'], ['contactee','Contactée','c-blue'], ['devis','Devis envoyé','c-gold'],
+  ['en_cours','En cours','c-vi'], ['livree','Livrée','c-ok'], ['annulee','Annulée','c-bad'],
+];
+const ST = Object.fromEntries(STATUTS.map(s => [s[0], s]));
+const QUOI = { acompte: 'Acompte', solde: 'Solde', abonnement: 'Abonnement annuel', autre: 'Autre' };
+const MODE = { wave: 'Wave', om: 'Orange Money', especes: 'Espèces', autre: 'Autre' };
+
+const IC = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg>',
+  set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+};
+
+/* ---------- connexion ---------- */
+const stayOn = () => lsGet('yeesal-stay', '1') !== '0';
+const AUTH_STORE = {
+  getItem(k){ try{ const v = localStorage.getItem(k); if(v != null) return v; }catch(e){} try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  setItem(k, v){ const keep = stayOn(); try{ (keep ? localStorage : sessionStorage).setItem(k, v); }catch(e){} try{ (keep ? sessionStorage : localStorage).removeItem(k); }catch(e){} },
+  removeItem(k){ try{ localStorage.removeItem(k); }catch(e){} try{ sessionStorage.removeItem(k); }catch(e){} },
+};
+const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: 'yeesal-boss-auth', storage: AUTH_STORE }
+});
+const ERR = {
+  'Invalid login credentials': 'E-mail ou mot de passe incorrect.',
+  'Email not confirmed': 'Cet e-mail n’est pas encore confirmé.',
+  'INTERDIT': 'Ce compte n’est pas administrateur.',
+  'DEMANDE_INTROUVABLE': 'Cette demande n’existe plus.',
+  'MONTANT_INVALIDE': 'Écris un montant valide, plus grand que 0.',
+  'STATUT_INVALIDE': 'Ce statut n’existe pas.',
+  'ABONNEMENT_INVALIDE': 'Ce téléphone n’a pas donné une adresse de notification valide.',
+};
+function errText(e){
+  const m = (e && (e.message || e.error_description || e.msg)) || String(e || '');
+  for(const k in ERR) if(m.includes(k)) return ERR[k];
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Pas de connexion internet. Réessaie dans un instant.';
+  if(/yeesal_overview|PGRST202|Could not find the function/i.test(m)) return 'SQL_MANQUANT';
+  if(/Registration failed|push service|AbortError|NotAllowedError/i.test(m)) return 'Le téléphone n’a pas pu activer les notifications. Ouvre Yeesal Boss depuis son icône sur l’écran d’accueil, autorise les notifications, puis réessaie.';
+  return m || 'Une erreur est survenue.';
+}
+
+/* ---------- état ---------- */
+let USER = null, OV = null, TAB = 'accueil', FILTER = 'tous', QUERY = '', MONTH = monthKey(new Date()), LOADED_AT = 0, BUSY = false, INSTALL = null;
+const TABS = [['accueil','Accueil','home'],['demandes','Demandes','inbox'],['revenus','Revenus','money'],['reglages','Réglages','set']];
+const D = () => (OV && OV.demandes) || [];
+const P = () => (OV && OV.paiements) || [];
+const reste = d => d.statut === 'annulee' ? 0 : Math.max((Number(d.montant) || 0) - (Number(d.encaisse) || 0), 0);
+
+function toast(m, ms = 2800){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms); }
+function sheet(html){ $('#sheet').innerHTML = '<button class="close" data-close aria-label="Fermer">×</button>' + html; $('#sheet').classList.add('show'); $('#scrim').classList.add('show'); $('#sheet').scrollTop = 0; }
+function closeSheet(){ $('#sheet').classList.remove('show'); $('#scrim').classList.remove('show'); }
+function ask({title, text, ok = 'Oui', cls = 'grad', no = 'Annuler'}){
+  return new Promise(res => {
+    sheet(`<h3>${title}</h3><p>${text}</p><div class="acts"><button class="btn ghost" data-ans="0">${no}</button><button class="btn ${cls}" data-ans="1">${ok}</button></div>`);
+    ask.res = res;
+  });
+}
+
+/* ---------- démarrage ---------- */
+async function boot(){
+  const { data } = await sb.auth.getSession();
+  USER = data && data.session ? data.session.user : null;
+  if(!USER) return renderLogin();
+  const h = (location.hash || '').slice(1);
+  if(TABS.some(t => t[0] === h)) TAB = h;
+  renderShell();
+  await load(true);
+  regSW();
+}
+sb.auth.onAuthStateChange((ev, session) => {
+  if(ev === 'SIGNED_OUT'){ USER = null; OV = null; renderLogin(); }
+  if(ev === 'TOKEN_REFRESHED' && session) USER = session.user;
+});
+
+function renderLogin(msg){
+  closeSheet();
+  $('#app').innerHTML = `<div class="login"><div class="box">
+    <div class="brand"><img src="icon-192.png" alt=""><div><b>Yeesal Boss</b><small>Le tableau de bord de Yeesal Digital</small></div></div>
+    <h1>Bon retour, patron.</h1>
+    <p class="lead">Les demandes de sites, tes clients sur WhatsApp et tes revenus, dans ta poche.</p>
+    ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
+    <form id="loginForm" autocomplete="on">
+      <label class="field"><span>E-mail du compte administrateur</span><input type="email" name="email" autocomplete="username" required inputmode="email" placeholder="ton@email.com"></label>
+      <label class="field"><span>Mot de passe</span><input type="password" name="password" autocomplete="current-password" required placeholder="••••••••"></label>
+      <label class="stay"><input type="checkbox" name="stay" ${stayOn() ? 'checked' : ''}><span><b>Rester connecté sur cet appareil</b><small>Décoche si ce téléphone n’est pas le tien.</small></span></label>
+      <button class="btn grad block" type="submit" style="margin-top:6px;height:52px">Entrer</button>
+    </form>
+    <p class="note">C’est le même e-mail et le même mot de passe que ton compte administrateur Comptoir.</p>
+  </div></div>`;
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, b = f.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Connexion…';
+    lsSet('yeesal-stay', f.stay.checked ? '1' : '0');
+    const { data, error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
+    if(error) return renderLogin(errText(error));
+    USER = data.user; TAB = 'accueil'; renderShell(); await load(true); regSW();
+  });
+}
+
+function renderShell(){
+  $('#app').innerHTML = `
+    <header class="top"><img src="icon-192.png" alt="">
+      <div><h1>Yeesal Boss</h1><small id="upd">…</small></div><div class="sp"></div>
+      <button class="iconbtn" id="refresh" aria-label="Mettre à jour">${IC.refresh}</button></header>
+    <main id="main"><div class="skel"></div><div class="skel" style="height:90px"></div><div class="skel" style="height:200px"></div></main>
+    <nav class="tabs" id="tabs">${TABS.map(([k, l, i]) => `<button data-tab="${k}" aria-label="${l}">${IC[i]}<span>${l}</span><em class="bd hide" id="bd-${k}"></em></button>`).join('')}</nav>`;
+  setTab(TAB, true);
+}
+
+async function load(first){
+  if(BUSY) return; BUSY = true;
+  const rb = $('#refresh'); if(rb) rb.classList.add('spin');
+  try{
+    const { data, error } = await sb.rpc('yeesal_overview');
+    if(error) throw error;
+    OV = data || { demandes: [], paiements: [] }; LOADED_AT = Date.now();
+    render(); badges();
+  }catch(e){
+    const t = errText(e);
+    if(t === ERR.INTERDIT){
+      $('#main').innerHTML = `<div class="card"><h2>Accès réservé au patron</h2><p class="sub">${esc(USER && USER.email)} n’est pas administrateur.</p><button class="btn block" data-logout>Me déconnecter</button></div>`;
+    } else if(t === 'SQL_MANQUANT'){
+      $('#main').innerHTML = `<div class="card"><h2>Encore une étape</h2><p class="sub">Le tableau de bord n’est pas encore installé dans Supabase. Colle le fichier SQL Yeesal dans Supabase (SQL Editor), clique sur Run, puis reviens ici.</p><button class="btn grad block" data-reload>J’ai collé le SQL, réessayer</button></div>`;
+    } else if(first || !OV){
+      $('#main').innerHTML = `<div class="card"><h2>Impossible de charger</h2><p class="sub">${esc(t)}</p><button class="btn grad block" data-reload>Réessayer</button></div>`;
+    } else toast(t);
+  }finally{
+    BUSY = false;
+    const r2 = $('#refresh'); if(r2) r2.classList.remove('spin');
+    updLabel();
+  }
+}
+function updLabel(){ const u = $('#upd'); if(u) u.textContent = LOADED_AT ? 'Mis à jour ' + ago(LOADED_AT) : '…'; }
+setInterval(updLabel, 30000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && USER && Date.now() - LOADED_AT > 60000) load(); });
+
+function badges(){
+  const n = D().filter(d => d.statut === 'nouvelle').length;
+  const b = $('#bd-demandes'); if(b){ b.textContent = n > 99 ? '99+' : n; b.classList.toggle('hide', !n); }
+  if(navigator.setAppBadge){ (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); }
+}
+
+function setTab(t, silent){
+  TAB = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  if(!silent || OV) render();
+  if(location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  window.scrollTo(0, 0);
+}
+function render(){
+  if(!OV || !$('#main')) return;
+  const m = $('#main');
+  if(TAB === 'accueil') m.innerHTML = vHome();
+  else if(TAB === 'demandes') m.innerHTML = vDemandes();
+  else if(TAB === 'revenus') m.innerHTML = vRevenus();
+  else m.innerHTML = vReglages();
+  if(TAB === 'demandes'){ const s = $('#q'); if(s){ s.value = QUERY; } }
+  if(TAB === 'reglages') pushState();
+}
+
+/* ---------- vues ---------- */
+function stChip(s){ const x = ST[s] || ST.nouvelle; return `<span class="st ${x[2]}">${x[1]}</span>`; }
+function demCard(d){
+  const r = reste(d), m = Number(d.montant) || 0, enc = Number(d.encaisse) || 0;
+  return `<div class="dem ${d.statut === 'nouvelle' ? 'new' : ''}">
+    <button class="row1" data-open="${d.id}">
+      <span class="av ${avClass(d.id)}">${esc(initials(d.business))}</span>
+      <span class="who"><b>${esc(d.business)}</b><small>${esc(d.nom)}${d.activite ? ' · ' + esc(d.activite) : ''} · ${ago(d.created_at)}</small></span>
+      ${stChip(d.statut)}
+    </button>
+    ${m ? `<div class="money"><div class="l"><span>Encaissé <b>${F(enc)}</b> sur ${F(m)}</span><span>${r ? 'Reste ' + F(r) : 'Tout payé ✓'}</span></div><div class="prog"><i style="width:${Math.min(100, m ? enc / m * 100 : 0)}%"></i></div></div>`
+       : (d.formule ? `<div class="money"><div class="l"><span>Formule souhaitée : <b>${esc(d.formule)}</b></span></div></div>` : '')}
+    <div class="acts">
+      <a class="btn wa" href="${waLink(d.whatsapp, firstMsg(d))}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>
+      <a class="btn" href="tel:+${waNum(d.whatsapp)}">${IC.phone}Appeler</a>
+      <button class="btn" data-open="${d.id}">Ouvrir</button>
+    </div></div>`;
+}
+const firstMsg = d => `Bonjour ${d.nom} 👋, c'est El Thiam de Yeesal Digital. J'ai bien reçu ta demande de site pour « ${d.business} ». On peut en parler maintenant ? J'ai quelques questions pour te préparer un devis.`;
+const devisMsg = d => { const m = Number(d.montant) || 0; return `Bonjour ${d.nom}, voici le devis pour le site de « ${d.business} » : ${m ? F(m) : '… F'} pour la mise en place.\nOn démarre avec un acompte de 50 %${m ? ' (' + F(Math.round(m / 2)) + ')' : ''}, et le reste à la livraison.\nPaiement par Wave (${WAVE}) ou Orange Money (${OM}).`; };
+const soldeMsg = d => `Bonjour ${d.nom}, ton site « ${d.business} » est prêt 🎉. Il reste ${F(reste(d))} à régler pour la mise en ligne définitive.\nWave : ${WAVE} · Orange Money : ${OM}. Merci !`;
+
+function vHome(){
+  const now = new Date(), mk = monthKey(now), dem = D(), pay = P();
+  const payMonth = pay.filter(p => monthKey(dayDate(p.paye_le)) === mk);
+  const encMonth = payMonth.reduce((a, p) => a + p.montant, 0);
+  const prevMonth = pay.filter(p => monthKey(dayDate(p.paye_le)) === mk - 1).reduce((a, p) => a + p.montant, 0);
+  const aEncaisser = dem.reduce((a, d) => a + reste(d), 0);
+  const nouvelles = dem.filter(d => d.statut === 'nouvelle');
+  const demMonth = dem.filter(d => monthKey(d.created_at) === mk).length;
+  const actifs = dem.filter(d => d.statut === 'devis' || d.statut === 'en_cours').length;
+  const livres = dem.filter(d => d.statut === 'livree').length;
+  const months = [...Array(6)].map((_, i) => mk - 5 + i);
+  const vals = months.map(k => pay.filter(p => monthKey(dayDate(p.paye_le)) === k).reduce((a, p) => a + p.montant, 0));
+  const max = Math.max(...vals, 1);
+  const h = now.getHours();
+  return `
+    <div class="hello"><h2>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'}, patron</h2><p>${MOIS_L[now.getMonth()]} ${now.getFullYear()}</p></div>
+    ${nouvelles.length ? `<button class="alert" data-goto="demandes" data-filter="nouvelle"><span class="ic">🚀</span><span><b>${nouvelles.length} nouvelle${nouvelles.length > 1 ? 's' : ''} demande${nouvelles.length > 1 ? 's' : ''} à contacter</b><span>Appelle ou écris-leur vite sur WhatsApp</span></span><span class="go">›</span></button>` : ''}
+    <div class="card hero">
+      <div class="lbl">Encaissé ce mois-ci</div>
+      <div class="big">${F(encMonth)}</div>
+      <div class="chips">
+        <div class="chip"><b>${F(aEncaisser)}</b>reste à encaisser</div>
+        <div class="chip"><b>${payMonth.length}</b>paiement${payMonth.length > 1 ? 's' : ''} ce mois</div>
+        <div class="chip"><b>${F(prevMonth)}</b>le mois dernier</div>
+      </div>
+    </div>
+    <div class="kpis">
+      <button class="kpi" data-goto="demandes" data-filter="nouvelle"><div class="ic c-co">🚀</div><b>${nouvelles.length}</b><span>à contacter</span></button>
+      <button class="kpi" data-goto="demandes" data-filter="tous"><div class="ic c-vi">📥</div><b>${demMonth}</b><span>demandes ce mois</span></button>
+      <button class="kpi" data-goto="demandes" data-filter="actifs"><div class="ic c-gold">🛠️</div><b>${actifs}</b><span>devis et sites en cours</span></button>
+      <button class="kpi" data-goto="demandes" data-filter="livree"><div class="ic c-ok">✅</div><b>${livres}</b><span>sites livrés</span></button>
+    </div>
+    <div class="card"><h2>Encaissé ces 6 derniers mois</h2><p class="sub">Total : ${F(vals.reduce((a, b) => a + b, 0))}</p>
+      <div class="bars">${months.map((k, i) => `<div class="col"><small>${vals[i] ? N(Math.round(vals[i] / 1000)) + 'k' : ''}</small><i class="${vals[i] ? '' : 'z'}" style="height:${Math.max(3, vals[i] / max * 100)}%"></i><em>${MOIS[k % 12]}</em></div>`).join('')}</div></div>
+    ${nouvelles.length ? `<div class="sec">À contacter</div>${nouvelles.slice(0, 5).map(demCard).join('')}` :
+      (dem.length ? '' : `<div class="card empty"><b>Pas encore de demande</b>Partage le lien yeesaldigital.site : chaque demande arrivera ici, avec une notification.</div>`)}
+  `;
+}
+
+function matches(d){
+  if(FILTER === 'actifs' && !(d.statut === 'devis' || d.statut === 'en_cours')) return false;
+  if(FILTER !== 'tous' && FILTER !== 'actifs' && d.statut !== FILTER) return false;
+  if(QUERY){
+    const q = QUERY.toLowerCase();
+    return [d.business, d.nom, d.activite, d.ville, d.whatsapp, d.formule].some(x => String(x || '').toLowerCase().includes(q));
+  }
+  return true;
+}
+function vDemandes(){
+  const dem = D(), list = dem.filter(matches);
+  const cnt = k => k === 'tous' ? dem.length : k === 'actifs' ? dem.filter(d => d.statut === 'devis' || d.statut === 'en_cours').length : dem.filter(d => d.statut === k).length;
+  const fl = [['tous','Toutes'],['nouvelle','Nouvelles'],['contactee','Contactées'],['devis','Devis'],['en_cours','En cours'],['livree','Livrées'],['annulee','Annulées']];
+  if(FILTER === 'actifs') fl.splice(1, 0, ['actifs', 'Devis + en cours']);
+  return `
+    <div class="filters">${fl.map(([k, l]) => `<button data-filter="${k}" class="${FILTER === k ? 'on' : ''}">${l}<em>${cnt(k)}</em></button>`).join('')}</div>
+    <label class="search">${IC.search}<input id="q" type="search" placeholder="Chercher un nom, un business, un numéro…" autocomplete="off"></label>
+    <div id="list">${list.length ? list.map(demCard).join('') : `<div class="empty"><b>Aucune demande ici</b>${dem.length ? 'Change de filtre ou de recherche.' : 'Les demandes du site yeesaldigital.site arriveront ici.'}</div>`}</div>`;
+}
+
+function vRevenus(){
+  const pay = P(), dem = D();
+  const inM = pay.filter(p => monthKey(dayDate(p.paye_le)) === MONTH);
+  const tot = inM.reduce((a, p) => a + p.montant, 0);
+  const by = (key, val) => inM.filter(p => p[key] === val).reduce((a, p) => a + p.montant, 0);
+  const due = dem.filter(d => reste(d) > 0).sort((a, b) => reste(b) - reste(a));
+  const y = Math.floor(MONTH / 12), mo = MONTH % 12, cur = monthKey(new Date());
+  return `
+    <div class="month"><button class="iconbtn" data-month="-1" aria-label="Mois précédent">${IC.left}</button><h2>${MOIS_L[mo]} ${y}</h2>
+      <button class="iconbtn" data-month="1" aria-label="Mois suivant" ${MONTH >= cur ? 'disabled style="opacity:.35"' : ''}>${IC.right}</button></div>
+    <div class="card hero"><div class="lbl">Encaissé en ${MOIS_L[mo]}</div><div class="big">${F(tot)}</div>
+      <div class="split"><div><b>${F(by('quoi','acompte'))}</b>acomptes</div><div><b>${F(by('quoi','solde'))}</b>soldes</div><div><b>${F(by('quoi','abonnement'))}</b>abonnements</div></div>
+      <div class="split"><div><b>${F(by('mode','wave'))}</b>Wave</div><div><b>${F(by('mode','om'))}</b>Orange Money</div><div><b>${F(by('mode','especes') + by('mode','autre'))}</b>espèces / autre</div></div></div>
+    <div class="card"><h2>Reste à encaisser</h2><p class="sub">${due.length ? F(due.reduce((a, d) => a + reste(d), 0)) + ' au total, sur ' + due.length + ' client' + (due.length > 1 ? 's' : '') : 'Aucun montant en attente.'}</p>
+      ${due.map(d => `<div class="line"><span class="av ${avClass(d.id)}" style="width:38px;height:38px;border-radius:12px">${esc(initials(d.business))}</span><div><b>${esc(d.business)}</b><small>${esc(d.nom)} · ${(ST[d.statut] || ST.nouvelle)[1]}</small></div><span class="amt">${F(reste(d))}</span>
+        <a class="iconbtn" style="color:#25D366" href="${waLink(d.whatsapp, d.statut === 'livree' ? soldeMsg(d) : devisMsg(d))}" target="_blank" rel="noopener" aria-label="Relancer sur WhatsApp">${IC.wa}</a></div>`).join('')}</div>
+    <div class="card"><h2>Paiements de ${MOIS_L[mo]}</h2><p class="sub">${inM.length ? inM.length + ' paiement' + (inM.length > 1 ? 's' : '') : 'Aucun paiement ce mois-ci. Ajoute-les depuis la fiche d’un client.'}</p>
+      ${inM.map(p => `<div class="line"><span class="ic ${p.mode === 'wave' ? 'c-blue' : p.mode === 'om' ? 'c-co' : 'c-ok'}" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center">${p.mode === 'wave' ? '🌊' : p.mode === 'om' ? '🟠' : '💵'}</span><div><b>${esc(p.business)}</b><small>${QUOI[p.quoi] || p.quoi} · ${MODE[p.mode] || p.mode} · ${dateFr(dayDate(p.paye_le))}</small></div><span class="amt">${F(p.montant)}</span></div>`).join('')}</div>`;
+}
+
+function vReglages(){
+  return `
+    <div class="card"><h2>Notifications</h2><p class="sub">Reçois une alerte à chaque nouvelle demande de site.</p>
+      <div class="set"><div><b>Sur ce téléphone</b><small id="pushTxt">Vérification…</small></div><span class="pill" id="pushPill"></span></div>
+      <div class="acts" style="display:flex;gap:10px;margin-top:12px"><button class="btn grad" style="flex:1" id="pushOn">Activer</button><button class="btn" style="flex:1" id="pushTest">Tester</button></div>
+      <button class="btn ghost block hide" id="pushOff" style="margin-top:10px">Couper les notifications</button>
+    </div>
+    ${STANDALONE() ? '' : `<div class="card"><h2>Installer l’appli sur ton téléphone</h2>
+      ${IS_IOS ? `<p class="sub">Dans Safari : touche le bouton <b>Partager</b> (le carré avec une flèche), puis <b>Sur l’écran d’accueil</b>. Ouvre ensuite Yeesal Boss depuis son icône pour activer les notifications.</p>`
+        : `<p class="sub">Installe Yeesal Boss pour l’ouvrir comme une vraie appli et recevoir les notifications.</p><button class="btn grad block" id="installBtn">Installer Yeesal Boss</button>`}</div>`}
+    <div class="card"><h2>Compte</h2>
+      <div class="set"><div><b>${esc(USER && USER.email)}</b><small>Compte administrateur</small></div></div>
+      <label class="set" style="cursor:pointer"><div><b>Rester connecté sur cet appareil</b><small>Décoche si ce téléphone n’est pas le tien.</small></div><input type="checkbox" id="stayChk" ${stayOn() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--mauve)"></label>
+      <button class="btn bad block" data-logout style="margin-top:12px">Me déconnecter</button></div>
+    <p class="note">Yeesal Boss · version ${VERSION} · <a href="/" target="_blank" rel="noopener">voir le site</a></p>`;
+}
+
+/* ---------- fiche d'une demande ---------- */
+function openDem(id){
+  const d = D().find(x => String(x.id) === String(id)); if(!d) return;
+  const pays = P().filter(p => String(p.demande_id) === String(d.id));
+  sheet(`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="av ${avClass(d.id)}">${esc(initials(d.business))}</span>
+      <div style="min-width:0;flex:1"><h3 style="margin:0">${esc(d.business)}</h3><p style="margin:0">${esc(d.nom)} · reçue ${ago(d.created_at)}</p></div>${stChip(d.statut)}</div>
+    <div class="acts" style="margin-bottom:14px"><a class="btn wa" href="${waLink(d.whatsapp)}" target="_blank" rel="noopener">${IC.wa}${esc(telFmt(d.whatsapp))}</a><a class="btn" href="tel:+${waNum(d.whatsapp)}">${IC.phone}Appeler</a></div>
+    <dl class="kv">
+      ${d.activite ? `<dt>Activité</dt><dd>${esc(d.activite)}</dd>` : ''}
+      ${d.ville ? `<dt>Ville</dt><dd>${esc(d.ville)}</dd>` : ''}
+      ${d.formule ? `<dt>Formule</dt><dd>${esc(d.formule)}</dd>` : ''}
+      ${d.quand ? `<dt>Pour quand</dt><dd>${esc(d.quand)}</dd>` : ''}
+      ${d.deja ? `<dt>Il a déjà</dt><dd>${esc(d.deja)}</dd>` : ''}
+      ${d.refs ? `<dt>Sites aimés</dt><dd>${esc(d.refs)}</dd>` : ''}
+    </dl>
+    ${d.description ? `<div class="sec">Ce qu’il veut</div><div class="blk">${esc(d.description)}</div>` : ''}
+    <div class="sec">Messages WhatsApp prêts à envoyer</div>
+    <div class="tpl">
+      <a href="${waLink(d.whatsapp, firstMsg(d))}" target="_blank" rel="noopener">${IC.wa}<span>Premier contact<small>Je te contacte pour ta demande…</small></span></a>
+      <a href="${waLink(d.whatsapp, devisMsg(d))}" target="_blank" rel="noopener">${IC.wa}<span>Envoyer le devis<small>Montant, acompte de 50 %, Wave et Orange Money</small></span></a>
+      <a href="${waLink(d.whatsapp, soldeMsg(d))}" target="_blank" rel="noopener">${IC.wa}<span>Site prêt : demander le solde<small>Il reste ${F(reste(d))} à régler</small></span></a>
+    </div>
+    <div class="sec">Suivi</div>
+    <div class="seg" id="segSt">${STATUTS.map(s => `<button type="button" data-st="${s[0]}" class="${d.statut === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>
+    <label class="field"><span>Montant convenu après ton échange (F CFA)</span><input id="fMontant" type="text" inputmode="numeric" value="${Number(d.montant) ? N(d.montant) : ''}" placeholder="Ex. 70 000"></label>
+    <label class="field"><span>Notes (privées)</span><textarea id="fNotes" placeholder="Ce qu’il a dit, ce qu’il faut faire…">${esc(d.notes)}</textarea></label>
+    <button class="btn grad block" id="saveDem" data-id="${d.id}">Enregistrer le suivi</button>
+    <div class="sec">Paiements reçus · ${F(d.encaisse)}${Number(d.montant) ? ' sur ' + F(d.montant) : ''}</div>
+    <div class="pays">${pays.length ? pays.map(p => `<div class="pay"><span class="ic ${p.mode === 'wave' ? 'c-blue' : p.mode === 'om' ? 'c-co' : 'c-ok'}">${p.mode === 'wave' ? '🌊' : p.mode === 'om' ? '🟠' : '💵'}</span><div><b>${QUOI[p.quoi] || p.quoi}</b><small>${MODE[p.mode] || p.mode} · ${dateFr(dayDate(p.paye_le))}</small></div><span class="amt">${F(p.montant)}</span><button class="x" data-delpay="${p.id}" aria-label="Supprimer ce paiement">${IC.trash}</button></div>`).join('')
+      : '<div class="blk" style="color:var(--mut)">Aucun paiement pour l’instant. Il paie après ton échange : ajoute-le ici dès que tu le reçois.</div>'}</div>
+    <div class="card" style="background:var(--bg2);margin-bottom:10px">
+      <div class="grid2"><label class="field"><span>Montant reçu</span><input id="pMontant" type="text" inputmode="numeric" placeholder="${Number(d.montant) && !Number(d.encaisse) ? N(Math.round(d.montant / 2)) : 'Ex. 35 000'}"></label>
+        <label class="field"><span>Date</span><input id="pDate" type="date" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label></div>
+      <div class="grid2"><label class="field"><span>C’est pour</span><select id="pQuoi">${Object.entries(QUOI).map(([k, v]) => `<option value="${k}" ${k === (Number(d.encaisse) ? 'solde' : 'acompte') ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label class="field"><span>Payé par</span><select id="pMode">${Object.entries(MODE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
+      <button class="btn block" id="addPay" data-id="${d.id}">+ Ajouter ce paiement</button>
+    </div>
+    <button class="btn ghost block" data-deldem="${d.id}" style="color:var(--mut)">${IC.trash}Supprimer cette demande (faux contact)</button>
+  `);
+}
+const parseAmt = s => Math.round(Number(String(s || '').replace(/[^\d]/g, '')) || 0);
+
+/* ---------- actions ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,a,[data-open]'); if(!t) return;
+  if(t.dataset.tab){ setTab(t.dataset.tab); return; }
+  if(t.id === 'refresh'){ load(); return; }
+  if(t.dataset.goto){ if(t.dataset.filter) FILTER = t.dataset.filter; setTab(t.dataset.goto); return; }
+  if(t.dataset.filter && TAB === 'demandes'){ FILTER = t.dataset.filter; render(); return; }
+  if(t.dataset.open){ openDem(t.dataset.open); return; }
+  if(t.dataset.month){ MONTH = Math.min(MONTH + Number(t.dataset.month), monthKey(new Date())); render(); return; }
+  if(t.dataset.close != null){ closeSheet(); if(ask.res){ ask.res(false); ask.res = null; } return; }
+  if(t.dataset.ans != null){ closeSheet(); if(ask.res){ ask.res(t.dataset.ans === '1'); ask.res = null; } return; }
+  if(t.dataset.reload != null){ load(true); return; }
+  if(t.dataset.logout != null){ await sb.auth.signOut(); return; }
+  if(t.dataset.st){ document.querySelectorAll('#segSt button').forEach(b => b.classList.toggle('on', b === t)); return; }
+  if(t.id === 'saveDem'){
+    const st = (document.querySelector('#segSt button.on') || {}).dataset; t.disabled = true;
+    const { error } = await sb.rpc('yeesal_update', { p_id: Number(t.dataset.id), p_statut: st ? st.st : 'nouvelle', p_montant: parseAmt($('#fMontant').value), p_notes: $('#fNotes').value });
+    t.disabled = false;
+    if(error) return toast(errText(error));
+    toast('Suivi enregistré ✓'); await load(); openDem(t.dataset.id); return;
+  }
+  if(t.id === 'addPay'){
+    const amt = parseAmt($('#pMontant').value);
+    if(!amt) return toast(ERR.MONTANT_INVALIDE);
+    t.disabled = true;
+    const { error } = await sb.rpc('yeesal_pay_add', { p_id: Number(t.dataset.id), p_montant: amt, p_quoi: $('#pQuoi').value, p_mode: $('#pMode').value, p_date: $('#pDate').value || null });
+    t.disabled = false;
+    if(error) return toast(errText(error));
+    toast('Paiement de ' + F(amt) + ' ajouté ✓'); await load(); openDem(t.dataset.id); return;
+  }
+  if(t.dataset.delpay){
+    const pay = P().find(p => String(p.id) === t.dataset.delpay); const did = pay && pay.demande_id;
+    if(!(await ask({ title: 'Supprimer ce paiement ?', text: pay ? `${F(pay.montant)} · ${QUOI[pay.quoi] || ''}. À faire seulement si tu l’as noté par erreur.` : '', ok: 'Supprimer', cls: 'bad' }))){ if(did) openDem(did); return; }
+    const { error } = await sb.rpc('yeesal_pay_del', { p_pay_id: Number(t.dataset.delpay) });
+    if(error) return toast(errText(error));
+    toast('Paiement supprimé'); await load(); if(did) openDem(did); return;
+  }
+  if(t.dataset.deldem){
+    const d = D().find(x => String(x.id) === t.dataset.deldem);
+    if(!(await ask({ title: 'Supprimer cette demande ?', text: `« ${esc(d ? d.business : '')} » et ses paiements seront effacés pour toujours. À faire seulement pour un faux contact.`, ok: 'Supprimer', cls: 'bad' }))){ if(d) openDem(d.id); return; }
+    const { error } = await sb.rpc('yeesal_demande_del', { p_id: Number(t.dataset.deldem) });
+    if(error) return toast(errText(error));
+    toast('Demande supprimée'); await load(); return;
+  }
+  if(t.id === 'pushOn'){ pushSubscribe(t); return; }
+  if(t.id === 'pushTest'){ pushTest(t); return; }
+  if(t.id === 'pushOff'){ pushOff(); return; }
+  if(t.id === 'installBtn'){
+    if(INSTALL){ INSTALL.prompt(); INSTALL = null; }
+    else toast('Ouvre le menu de ton navigateur (⋮) puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».', 5000);
+    return;
+  }
+});
+$('#scrim').addEventListener('click', () => { closeSheet(); if(ask.res){ ask.res(false); ask.res = null; } });
+document.addEventListener('input', e => {
+  if(e.target.id === 'q'){ QUERY = e.target.value.trim(); const l = $('#list'); if(l){ const list = D().filter(matches); l.innerHTML = list.length ? list.map(demCard).join('') : '<div class="empty"><b>Aucune demande ici</b>Change de filtre ou de recherche.</div>'; } }
+  if(e.target.id === 'fMontant' || e.target.id === 'pMontant'){ const v = parseAmt(e.target.value); e.target.value = v ? N(v) : ''; }
+});
+document.addEventListener('change', e => { if(e.target.id === 'stayChk'){ lsSet('yeesal-stay', e.target.checked ? '1' : '0'); sb.auth.getSession().then(({ data }) => { if(data.session) AUTH_STORE.setItem('yeesal-boss-auth', JSON.stringify(data.session)); }); toast(e.target.checked ? 'Tu restes connecté sur ce téléphone.' : 'Tu seras déconnecté à la fermeture de l’appli.'); } });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(USER && TABS.some(t => t[0] === h) && h !== TAB) setTab(h); });
+
+/* ---------- notifications ---------- */
+let SWREG = null;
+async function regSW(){
+  if(!('serviceWorker' in navigator)) return;
+  try{ SWREG = await navigator.serviceWorker.register('sw.js', { scope: './' }); }catch(e){}
+  navigator.serviceWorker.addEventListener('message', ev => { if(ev.data && ev.data.type === 'yeesal-push') load(); });
+}
+const b64ToU8 = b => { const p = '='.repeat((4 - b.length % 4) % 4); const s = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...s].map(c => c.charCodeAt(0))); };
+async function pushState(){
+  const txt = $('#pushTxt'), pill = $('#pushPill'), on = $('#pushOn'), off = $('#pushOff'); if(!txt) return;
+  const set = (t, p, cls, active) => { txt.textContent = t; pill.textContent = p; pill.className = 'pill ' + cls; on.textContent = active ? 'Réactiver' : 'Activer'; off.classList.toggle('hide', !active); };
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)){
+    return set(IS_IOS && !STANDALONE() ? 'Installe d’abord l’appli sur l’écran d’accueil (voir plus bas), puis ouvre-la depuis son icône.' : 'Ce navigateur ne gère pas les notifications.', 'Indisponible', 'c-bad', false);
+  }
+  if(Notification.permission === 'denied') return set('Les notifications sont bloquées dans les réglages du téléphone pour cette appli.', 'Bloquées', 'c-bad', false);
+  const reg = SWREG || await navigator.serviceWorker.getRegistration('./');
+  const sub = reg && await reg.pushManager.getSubscription();
+  if(sub) set('Activées : tu seras prévenu à chaque nouvelle demande.', 'Activées', 'c-ok', true);
+  else set('Pas encore activées sur ce téléphone.', 'Coupées', 'c-gold', false);
+}
+async function pushSubscribe(btn){
+  try{
+    btn.disabled = true;
+    if(!('serviceWorker' in navigator) || !('PushManager' in window)) throw new Error(IS_IOS && !STANDALONE() ? 'Installe d’abord Yeesal Boss sur l’écran d’accueil, puis ouvre-la depuis son icône.' : 'Ce navigateur ne gère pas les notifications.');
+    const perm = await Notification.requestPermission();
+    if(perm !== 'granted') throw new Error('Tu n’as pas autorisé les notifications.');
+    const reg = SWREG || await navigator.serviceWorker.register('sw.js', { scope: './' });
+    await navigator.serviceWorker.ready;
+    const k = await fetch(FN_URL + '?key=1').then(r => r.json());
+    if(!k || !k.publicKey) throw new Error('Le service de notifications ne répond pas. Réessaie plus tard.');
+    let sub = await reg.pushManager.getSubscription();
+    if(sub){ try{ await sub.unsubscribe(); }catch(e){} }
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(k.publicKey) });
+    const j = sub.toJSON();
+    const { error } = await sb.rpc('yeesal_push_save', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ua: navigator.userAgent.slice(0, 180) });
+    if(error) throw error;
+    toast('Notifications activées ✓'); pushState();
+  }catch(e){ toast(errText(e), 5000); }
+  finally{ btn.disabled = false; }
+}
+async function pushTest(btn){
+  btn.disabled = true;
+  const { data, error } = await sb.rpc('yeesal_test_push');
+  btn.disabled = false;
+  if(error) return toast(errText(error));
+  toast(data && data.devices ? 'Notification de test envoyée : elle arrive dans quelques secondes.' : 'Active d’abord les notifications sur ce téléphone.', 4000);
+}
+async function pushOff(){
+  try{
+    const reg = SWREG || await navigator.serviceWorker.getRegistration('./');
+    const sub = reg && await reg.pushManager.getSubscription();
+    if(sub){ await sb.rpc('yeesal_push_remove', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); }
+    toast('Notifications coupées sur ce téléphone.'); pushState();
+  }catch(e){ toast(errText(e)); }
+}
+
+boot();
+</script>
+</body>
+</html>
