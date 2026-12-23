@@ -334,6 +334,7 @@ form{background:#fff;color:var(--ink);border-radius:28px;padding:36px;box-shadow
 .opts input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
 .opts input:focus-visible+span{outline:3px solid var(--mauve);outline-offset:2px}
 .err{color:#D2321F;font-size:13.5px;display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:#D2321F!important}
 .f.bad .err{display:block}
 .submit{width:100%;padding:18px;font-size:17px;white-space:normal;text-align:center}
@@ -559,6 +560,8 @@ footer{background:var(--night);color:#ABA3CF;font-size:15px;padding:30px 0 110px
         <div class="f"><label for="nom">Ton nom</label><input id="nom" autocomplete="name" placeholder="Fatou Diop"><span class="err">Écris ton nom.</span></div>
         <div class="f"><label for="biz">Nom de ton business</label><input id="biz" placeholder="Chez Fatou"><span class="err">Écris le nom de ton business.</span></div>
       </div>
+      <div class="f"><label for="tel">Ton numéro WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67"><span class="err">Écris un numéro WhatsApp valide, par exemple 77 123 45 67.</span></div>
+      <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" tabindex="-1" autocomplete="off"></div>
       <div class="row">
         <div class="f"><label for="act">Ton activité</label>
           <select id="act"><option value="">Choisis…</option><option>Restaurant</option><option>Boutique</option><option>Salon de beauté</option><option>Artisan</option><option>Prestataire de services</option><option>Événementiel</option><option>Hôtel, lounge ou bar</option><option>Autre</option></select>
@@ -608,6 +611,7 @@ footer{background:var(--night);color:#ABA3CF;font-size:15px;padding:30px 0 110px
 <script>
 (function(){
   var WA = "221786592214";
+  var SB_URL = "https://jkwveimfpzwcktxskmnx.supabase.co", SB_KEY = "sb_publishable_XSvMvoJBt5VevhQQNuT5DA_-VjcfpFc";
   var $ = function(id){ return document.getElementById(id); };
   $('yr').textContent = new Date().getFullYear();
   var hd = $('hd');
@@ -725,13 +729,14 @@ footer{background:var(--night);color:#ABA3CF;font-size:15px;padding:30px 0 110px
   function mark(id, bad){ $(id).closest('.f').classList.toggle('bad', bad); return !bad; }
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
-    var ok = [mark('nom', !val('nom')), mark('biz', !val('biz')), mark('act', !val('act')), mark('desc', !val('desc'))].every(Boolean);
+    var telD = val('tel').replace(/\D/g, '');
+    var ok = [mark('nom', !val('nom')), mark('biz', !val('biz')), mark('tel', telD.length < 8 || telD.length > 15), mark('act', !val('act')), mark('desc', !val('desc'))].every(Boolean);
     if (!ok){ var b = f.querySelector('.bad input, .bad select, .bad textarea'); if (b) b.focus(); return; }
     var plan = (f.querySelector('input[name="plan"]:checked') || {}).value || 'Je ne sais pas encore';
     var has = Array.prototype.map.call(f.querySelectorAll('input[name="has"]:checked'), function(x){ return x.value; });
     var L = [
       'Bonjour Yeesal Digital 👋', 'Je voudrais un site pour mon business.', '',
-      '• Nom : ' + val('nom'), '• Business : ' + val('biz'), '• Activité : ' + val('act'),
+      '• Nom : ' + val('nom'), '• Business : ' + val('biz'), '• Mon WhatsApp : ' + val('tel'), '• Activité : ' + val('act'),
       val('ville') ? '• Ville / quartier : ' + val('ville') : null,
       '• Formule : ' + plan, '• Ce que je veux : ' + val('desc'),
       val('ref') ? '• Sites que j\'aime : ' + val('ref') : null,
@@ -741,6 +746,15 @@ footer{background:var(--night);color:#ABA3CF;font-size:15px;padding:30px 0 110px
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n'));
     window.__lastWa = url;
     window.open(url, '_blank', 'noopener');
+    /* la demande est aussi enregistrée pour le tableau de bord Yeesal Boss (sans bloquer WhatsApp) */
+    try {
+      var payload = { p_nom: val('nom'), p_business: val('biz'), p_activite: val('act'), p_ville: val('ville'), p_whatsapp: val('tel'),
+        p_formule: plan, p_description: val('desc'), p_refs: val('ref'), p_deja: has.join(', '), p_quand: val('quand'), p_piege: val('site_web') };
+      window.__lastSave = fetch(SB_URL + '/rest/v1/rpc/yeesal_demande_add', { method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(payload) })
+        .then(function(r){ return r.ok; }).catch(function(){ return false; });
+    } catch (e) {}
+    f.querySelector('.small').textContent = 'Merci ! Ta demande est partie. Envoie le message dans WhatsApp, on te répond sous 24 h.';
   });
   f.addEventListener('input', function(e){ var c = e.target.closest('.f'); if (c && e.target.value && e.target.value.trim()) c.classList.remove('bad'); });
   f.addEventListener('change', function(e){ var c = e.target.closest('.f'); if (c && e.target.value) c.classList.remove('bad'); });
